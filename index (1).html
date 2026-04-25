@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지코스수학학원 | 인천 논현·송도 수학/영어학원</title>
+<meta name="description" content="인천 논현·송도 지코스수학학원. 14년차 1:1 맞춤 성장교육. 인지와 정서를 반영한 개인별 맞춤 교육 시스템. 7관 운영.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2d5a27;
+  --green-mid: #3d7a35;
+  --green-light: #5a9e50;
+  --gold: #c8952a;
+  --gold-light: #e8b84b;
+  --orange: #e06820;
+  --teal: #2a7a6a;
+  --purple: #6b4a9a;
+  --cream: #fdfbf6;
+  --warm: #f5f0e8;
+  --dark: #1a2415;
+  --text: #2a2a2a;
+  --text-mid: #555;
+  --text-light: #888;
+  --white: #ffffff;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--warm); }
+::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 80px);
+  background: rgba(26, 36, 21, 0.97);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(200, 149, 42, 0.25);
+  transition: background 0.3s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--white);
+}
+.nav-logo-icon img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+.nav-logo-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.nav-logo-sub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--gold-light); background: rgba(200,149,42,0.1); }
+.nav-cta-btn {
+  background: var(--gold);
+  color: var(--dark) !important;
+  font-weight: 700 !important;
+  padding: 9px 20px !important;
+  border-radius: 6px !important;
+}
+.nav-cta-btn:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+.nav-mobile-toggle {
+  display: none;
+  background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 4px;
+}
+.nav-mobile-toggle span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--dark) 0%, #2a3d22 50%, #1e3018 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 100px clamp(20px, 6vw, 100px) 60px;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 25% 25%, rgba(200,149,42,0.15) 1px, transparent 0),
+    radial-gradient(circle 1px at 75% 75%, rgba(200,149,42,0.10) 1px, transparent 0);
+  background-size: 40px 40px, 60px 60px;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90,158,80,0.15) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero-since {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(200,149,42,0.12);
+  border: 1px solid rgba(200,149,42,0.35);
+  color: var(--gold-light);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 7px 18px;
+  border-radius: 30px;
+  margin-bottom: 32px;
+  animation: fadeDown 0.7s ease both;
+}
+.hero-since::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: blink 1.8s ease-in-out infinite;
+}
+.hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+  animation: fadeDown 0.7s 0.1s ease both;
+}
+.hero-highlight { color: var(--gold); }
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+  animation: fadeDown 0.7s 0.15s ease both;
+}
+.hero-tagline {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 50px;
+  line-height: 1.8;
+  font-weight: 300;
+  animation: fadeDown 0.7s 0.2s ease both;
+}
+.hero-tagline strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+.hero-stats {
+  display: flex; justify-content: center; gap: 0;
+  margin-bottom: 48px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.hero-stat {
+  flex: 1; padding: 24px 28px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.hero-stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+.hero-btns {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.btn-main {
+  background: var(--gold);
+  color: var(--dark);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 16px 36px;
+  border: none; border-radius: 8px;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.25s;
+  letter-spacing: 0.03em;
+}
+.btn-main:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(200,149,42,0.35); }
+.btn-outline {
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+  font-size: 1.08rem;
+  padding: 16px 36px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.25s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+/* scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  animation: bob 2s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content: '↓';
+  font-size: 1rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ── SECTION COMMONS ── */
+section { padding: clamp(60px, 8vw, 120px) clamp(20px, 6vw, 100px); }
+.section-label {
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--green-mid);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  background: rgba(45,90,39,0.08);
+  border-radius: 20px;
+}
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 900;
+  color: var(--dark);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 600px;
+}
+.section-header { margin-bottom: 56px; }
+
+/* ── PHILOSOPHY ── */
+.philosophy { background: var(--cream); }
+.phil-inner { max-width: 1200px; margin: 0 auto; }
+.phil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.phil-left .quote-block {
+  background: var(--green);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.phil-left .quote-block::before {
+  content: '"';
+  position: absolute;
+  top: -10px; left: 20px;
+  font-size: 8rem;
+  font-family: 'DM Serif Display', serif;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--white);
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.quote-text em {
+  font-style: normal;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+.quote-sub {
+  font-size: 1.0rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 300;
+  line-height: 1.7;
+  position: relative; z-index: 1;
+}
+.phil-right { display: flex; flex-direction: column; gap: 20px; }
+.phil-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: flex; gap: 20px; align-items: flex-start;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.phil-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.phil-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.phil-card-text h3 {
+  font-weight: 700; font-size: 1rem;
+  margin-bottom: 6px; color: var(--dark);
+}
+.phil-card-text p {
+  font-size: 1.0rem; color: var(--text-mid);
+  line-height: 1.6; font-weight: 300;
+}
+
+/* ── BRANCHES ── */
+.branches { background: var(--dark); }
+.branches-inner { max-width: 1200px; margin: 0 auto; }
+.branches .section-label { color: var(--gold); }
+.branches .section-title { color: var(--white); }
+.branches .section-desc { color: rgba(255,255,255,0.5); }
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.branch-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 28px 30px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.branch-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--green-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.branch-card:hover { border-color: rgba(200,149,42,0.3); background: rgba(255,255,255,0.07); }
+.branch-card:hover::before { transform: scaleX(1); }
+.branch-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.branch-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.branch-tag {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.tag-math { background: rgba(45,90,39,0.3); color: #8fda80; border: 1px solid rgba(45,90,39,0.5); }
+.tag-eng { background: rgba(42,122,106,0.3); color: #7de8d0; border: 1px solid rgba(42,122,106,0.5); }
+.branch-name {
+  font-size: 1.0rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+.branch-phones { display: flex; flex-direction: column; gap: 6px; }
+.branch-phone {
+  display: flex; align-items: center; gap: 10px;
+}
+.phone-icon {
+  font-size: 1.0rem;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(200,149,42,0.12);
+  border: 1px solid rgba(200,149,42,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phone-num {
+  font-size: 1.08rem;
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+.phone-num:hover { color: var(--gold); }
+.branch-card.highlight-card {
+  border-color: rgba(200,149,42,0.3);
+  background: rgba(200,149,42,0.06);
+}
+
+/* ── FEATURES ── */
+.features { background: var(--warm); }
+.features-inner { max-width: 1200px; margin: 0 auto; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.feature-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid transparent;
+  transition: all 0.3s;
+  position: relative;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(45,90,39,0.12);
+}
+.feature-num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(45,90,39,0.07);
+  line-height: 1;
+  margin-bottom: 20px;
+  letter-spacing: -0.04em;
+}
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.feature-card p {
+  font-size: 1.0rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  font-weight: 300;
+}
+.feature-card .tag-bar {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green-mid);
+  background: rgba(45,90,39,0.07);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ── MENU CIRCLES (like blog) ── */
+.menu-section { background: var(--cream); }
+.menu-inner {
+  max-width: 1000px; margin: 0 auto;
+  text-align: center;
+}
+.circle-menu {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin-top: 48px;
+}
+.circle-btn {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  cursor: pointer; text-decoration: none;
+  border: 3px dashed rgba(255,255,255,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+.circle-btn:hover { transform: scale(1.08); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+.circle-btn .c-label {
+  font-size: 0.88rem; color: rgba(255,255,255,0.75); font-weight: 400;
+}
+.circle-btn .c-title {
+  font-size: 1.1rem; color: var(--white); font-weight: 900;
+  font-family: 'Noto Serif KR', serif;
+}
+.cb-1 { background: #3a6fd8; }
+.cb-2 { background: #e06820; }
+.cb-3 { background: #2a7a6a; }
+.cb-4 { background: #7a4ab8; }
+.cb-5 { background: #c8952a; }
+
+/* ── CONTACT / CTA ── */
+.contact-section { background: var(--green); }
+.contact-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.contact-section .section-label { color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.1); }
+.contact-section .section-title { color: var(--white); }
+.contact-section .section-desc { color: rgba(255,255,255,0.6); }
+.contact-box {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 36px;
+}
+.contact-box h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+.contact-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.contact-row:last-child { border-bottom: none; }
+.contact-row-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.contact-row-text { flex: 1; }
+.contact-row-text .row-label {
+  font-size: 0.88rem; color: rgba(255,255,255,0.45);
+  margin-bottom: 2px;
+}
+.contact-row-text .row-value {
+  font-size: 1.08rem; color: var(--white); font-weight: 500;
+}
+.contact-cta-btns {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-top: 28px;
+}
+.cta-kakao {
+  background: #fee500;
+  color: #3c1e1e;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 15px 24px;
+  border: none; border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.25s;
+}
+.cta-kakao:hover { background: #ffd500; transform: translateY(-2px); }
+.cta-naver {
+  background: #03c75a;
+  color: var(--white);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 15px 24px;
+  border: none; border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.25s;
+}
+.cta-naver:hover { background: #02a84a; transform: translateY(-2px); }
+
+/* ── LEGAL INFO ── */
+.legal-section {
+  background: #f0ede6;
+  border-top: 1px solid #ddd8cc;
+  padding: 40px clamp(20px, 6vw, 100px);
+}
+.legal-inner {
+  max-width: 1200px; margin: 0 auto;
+}
+.legal-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.legal-title::before {
+  content: '⚖️';
+}
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.legal-card {
+  background: var(--white);
+  border: 1px solid #e0dbd0;
+  border-radius: 10px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--green-mid);
+}
+.legal-card-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+.legal-card-info {
+  font-size: 0.96rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.legal-card-info span {
+  display: block;
+}
+.legal-card-info .reg-num {
+  color: var(--green-mid);
+  font-weight: 500;
+}
+.legal-fee-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  margin-bottom: 6px;
+}
+.legal-fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.legal-fee-table tr { border-bottom: 1px solid #f0ede6; }
+.legal-fee-table tr:last-child { border-bottom: none; }
+.legal-fee-table td {
+  padding: 5px 4px;
+  color: var(--text-mid);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.legal-fee-table td:first-child {
+  font-weight: 700;
+  color: var(--dark);
+  width: 2.5em;
+  white-space: nowrap;
+}
+.legal-fee-table td:nth-child(2) { padding-left: 8px; }
+.fee-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+.legal-note {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  padding: 40px clamp(20px, 6vw, 100px);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 32px;
+}
+.footer-brand .brand-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.footer-brand p {
+  font-size: 0.96rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.footer-links a {
+  font-size: 0.96rem;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1200px; margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.96rem;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+  .phil-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+  .contact-inner { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; }
+  .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .hero-stat:last-child { border-bottom: none; }
+}
+@media (max-width: 600px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .branch-grid { grid-template-columns: 1fr; }
+  .circle-menu { gap: 16px; }
+  .circle-btn { width: 110px; height: 110px; }
+  .footer-inner { flex-direction: column; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><img src="logo.png" alt="지코스 로고"></div>
+    <div class="nav-logo-text">
+      지코스수학학원
+      <span class="nav-logo-sub">GCOS MATH ACADEMY · SINCE 2012</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">학원소개</a></li>
+    <li><a href="#branches">지점안내</a></li>
+    <li><a href="#features">교육특징</a></li>
+    <li><a href="#contact" class="nav-cta-btn">상담신청</a></li>
+  </ul>
+  <button class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="메뉴">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mobileNav" style="
+  display:none; position:fixed; top:68px; left:0; right:0; z-index:190;
+  background:rgba(26,36,21,0.98); border-bottom:1px solid rgba(200,149,42,0.2);
+  padding:20px 24px; flex-direction:column; gap:8px;
+">
+  <a href="#about" onclick="closeMobileNav()" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.95rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">학원소개</a>
+  <a href="#branches" onclick="closeMobileNav()" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.95rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">지점안내</a>
+  <a href="#features" onclick="closeMobileNav()" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.95rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">교육특징</a>
+  <a href="#contact" onclick="closeMobileNav()" style="color:var(--gold);text-decoration:none;font-size:0.95rem;padding:10px 0;font-weight:700;">상담신청 →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-logo-wrap" style="margin-bottom:28px;">
+      <img src="logo.png" alt="지코스수학학원 로고" style="width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 4px 24px rgba(0,0,0,0.4));animation:fadeDown 0.7s ease both;">
+    </div>
+    <div class="hero-since">SINCE 2012 · 14년차 수학·영어 전문학원</div>
+    <h1>
+      인지와 정서를 반영한<br>
+      <em class="hero-highlight">1:1 성장교육</em>
+    </h1>
+    <p class="hero-subtitle">인천 논현·송도 지코스수학학원</p>
+    <p class="hero-tagline">
+      <strong>1% 제자만의 향상이 아니라,<br>100% 제자들의 향상을 위해</strong><br>
+      고민하고 교육합니다.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">14<span style="font-size:1rem">년차</span></span>
+        <span class="stat-label">검증된 교육 연혁</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">7<span style="font-size:1rem">관</span></span>
+        <span class="stat-label">논현·송도 전 지점</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">1:1</span>
+        <span class="stat-label">개인 맞춤 관리</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">100<span style="font-size:1rem">%</span></span>
+        <span class="stat-label">학생 성장 목표</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-main">무료 상담 신청하기</a>
+      <a href="#branches" class="btn-outline">지점 전화번호 보기</a>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="about">
+  <div class="phil-inner">
+    <div class="section-header reveal">
+      <span class="section-label">지코스 교육철학</span>
+      <h2 class="section-title">왜 지코스여야 하는가</h2>
+      <p class="section-desc">아무리 노력해도 오르지 않는 수학 점수, 지코스가 해결책을 알려드립니다.</p>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-left reveal">
+        <div class="quote-block">
+          <p class="quote-text">
+            <em>1% 제자만의 향상</em>이 아니라,<br>
+            <em>100% 제자들의 향상</em>을 위해<br>
+            고민하고 교육합니다.
+          </p>
+          <p class="quote-sub">
+            지코스는 학습자 중심의 교육 시스템으로<br>
+            학생들의 실력이 올바르게 향상될 수 있도록 돕습니다.<br><br>
+            지점별로 다른 중구난방식 교육이 아닌,<br>
+            어느 지점에서나 똑같은 수준의 교육을 제공합니다.
+          </p>
+        </div>
+      </div>
+      <div class="phil-right">
+        <div class="phil-card reveal reveal-delay-1">
+          <div class="phil-icon" style="background:#edf7eb;">🧠</div>
+          <div class="phil-card-text">
+            <h3>인지 + 정서 통합 교육</h3>
+            <p>단순 문제풀이가 아닌, 학생의 인지 발달과 정서 상태를 함께 반영한 1:1 성장 중심 교육을 진행합니다.</p>
+          </div>
+        </div>
+        <div class="phil-card reveal reveal-delay-2">
+          <div class="phil-icon" style="background:#fef6e4;">⏰</div>
+          <div class="phil-card-text">
+            <h3>10분 전 등원 시스템</h3>
+            <p>수업 10분 전 도착을 통해 자기 절제와 책임감을 기릅니다. 약속을 이행하는 훈련이 공부 습관의 시작입니다.</p>
+          </div>
+        </div>
+        <div class="phil-card reveal reveal-delay-3">
+          <div class="phil-icon" style="background:#f0f4ff;">📊</div>
+          <div class="phil-card-text">
+            <h3>학습 단계 교육 시스템</h3>
+            <p>인천논현 7관 경험을 토대로 확립된 지코스만의 단계별 학습 관리와 1:1 교육을 전 지점 동일하게 제공합니다.</p>
+          </div>
+        </div>
+        <div class="phil-card reveal reveal-delay-4">
+          <div class="phil-icon" style="background:#fff0f0;">🏆</div>
+          <div class="phil-card-text">
+            <h3>남동구 우수교육센터 선정</h3>
+            <p>지역 교육 기관으로서 인정받은 검증된 교육력. 14년간 논현·송도 학생들과 함께 성장해왔습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section class="branches" id="branches">
+  <div class="branches-inner">
+    <div class="section-header reveal">
+      <span class="section-label">지점 안내</span>
+      <h2 class="section-title" style="color:var(--white);">총 7관 운영 중</h2>
+      <p class="section-desc" style="color:rgba(255,255,255,0.5);">인천 논현동·송도 전역에서 가장 가까운 지코스를 찾아보세요.</p>
+    </div>
+    <div class="branch-grid">
+
+      <div class="branch-card highlight-card reveal reveal-delay-1">
+        <div class="branch-header">
+          <span class="branch-num">제1관 · 제2관</span>
+          <span class="branch-tag tag-math">수학</span>
+        </div>
+        <div class="branch-name">📍 아이플렉스</div>
+        <div class="branch-phones">
+          <div class="branch-phone">
+            <span class="phone-icon">📞</span>
+            <a href="tel:032-207-8209" class="phone-num">032.207.8209</a>
+          </div>
+          <div class="branch-phone">
+            <span class="phone-icon">📱</span>
+            <a href="tel:010-8451-8209" class="phone-num">010.8451.8209</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-card reveal reveal-delay-2">
+        <div class="branch-header">
+          <span class="branch-num">제4관</span>
+          <span class="branch-tag tag-math">수학</span>
+        </div>
+        <div class="branch-name">📍 에코중앙로</div>
+        <div class="branch-phones">
+          <div class="branch-phone">
+            <span class="phone-icon">📞</span>
+            <a href="tel:032-719-8209" class="phone-num">032.719.8209</a>
+          </div>
+          <div class="branch-phone">
+            <span class="phone-icon">📱</span>
+            <a href="tel:010-7631-8209" class="phone-num">010.7631.8209</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-card reveal reveal-delay-3">
+        <div class="branch-header">
+          <span class="branch-num">제5관</span>
+          <span class="branch-tag tag-math">수학</span>
+        </div>
+        <div class="branch-name">📍 가산타워</div>
+        <div class="branch-phones">
+          <div class="branch-phone">
+            <span class="phone-icon">📞</span>
+            <a href="tel:032-724-8209" class="phone-num">032.724.8209</a>
+          </div>
+          <div class="branch-phone">
+            <span class="phone-icon">📱</span>
+            <a href="tel:010-8431-8209" class="phone-num">010.8431.8209</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-card reveal reveal-delay-4">
+        <div class="branch-header">
+          <span class="branch-num">제6관</span>
+          <span class="branch-tag tag-eng">영어</span>
+        </div>
+        <div class="branch-name">📍 가산타워</div>
+        <div class="branch-phones">
+          <div class="branch-phone">
+            <span class="phone-icon">📞</span>
+            <a href="tel:070-8833-8209" class="phone-num">070.8833.8209</a>
+          </div>
+          <div class="branch-phone">
+            <span class="phone-icon">📱</span>
+            <a href="tel:010-5805-8209" class="phone-num">010.5805.8209</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="branch-card reveal reveal-delay-5">
+        <div class="branch-header">
+          <span class="branch-num">제7관</span>
+          <span class="branch-tag tag-math">수학</span>
+        </div>
+        <div class="branch-name">📍 S5시티</div>
+        <div class="branch-phones">
+          <div class="branch-phone">
+            <span class="phone-icon">📞</span>
+            <a href="tel:032-821-8209" class="phone-num">032.821.8209</a>
+          </div>
+          <div class="branch-phone">
+            <span class="phone-icon">📱</span>
+            <a href="tel:010-7199-8209" class="phone-num">010.7199.8209</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 운영시간 카드 -->
+      <div class="branch-card reveal" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(200,149,42,0.06);border-color:rgba(200,149,42,0.2);">
+        <div style="font-size:2rem;margin-bottom:12px;">🕐</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);margin-bottom:8px;letter-spacing:0.06em;">운영시간</div>
+        <div style="font-size:0.95rem;color:rgba(255,255,255,0.8);font-weight:500;line-height:1.7;">
+          평일 14:00 – 23:00<br>
+          <span style="color:rgba(255,255,255,0.4);font-size:0.8rem;">주말 및 공휴일 별도 문의</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 56px;">
+      <span class="section-label">지코스의 특별함</span>
+      <h2 class="section-title">다른 학원과 무엇이 다른가요?</h2>
+      <p class="section-desc" style="margin:0 auto;">14년간 논현·송도에서 검증된 지코스만의 교육 방식입니다.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-num">01</div>
+        <h3>개인 맞춤 1:1 교육</h3>
+        <p>모든 학생을 개인으로 봅니다. 학생마다 다른 학습 속도와 이해 방식에 맞춰 1:1로 관리하는 시스템으로 실력을 정확히 끌어올립니다.</p>
+        <span class="tag-bar">PERSONALIZED</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-num">02</div>
+        <h3>전 지점 동일한 교육 품질</h3>
+        <p>체계적인 원장님 교육을 통해 지코스만의 특화된 학습 관리가 7개 지점 어디서나 동일하게 운영됩니다. 지점마다 다른 교육은 없습니다.</p>
+        <span class="tag-bar">CONSISTENCY</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-num">03</div>
+        <h3>10분 전 등원 · 자기관리 훈련</h3>
+        <p>공부 습관은 등원 시간부터 시작됩니다. 10분 전 도착 시스템으로 책임감과 자기 절제력을 키우고, 학원 생활 전반의 태도를 교육합니다.</p>
+        <span class="tag-bar">DISCIPLINE</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-num">04</div>
+        <h3>뇌과학 기반 학습 전략</h3>
+        <p>단기기억과 장기기억의 원리를 이해한 반복 학습 설계. 아이가 공부를 잘하게, 그리고 하고 싶게 만드는 것이 지코스의 목표입니다.</p>
+        <span class="tag-bar">NEUROSCIENCE</span>
+      </div>
+      <div class="feature-card reveal reveal-delay-5">
+        <div class="feature-num">05</div>
+        <h3>AI 시대 창의력 + 수학 기초</h3>
+        <p>AI 시대에도 수학적 사고력과 창의력은 가장 중요한 역량입니다. 기초부터 탄탄히, 나아가 창의적 문제 해결력까지 함께 키웁니다.</p>
+        <span class="tag-bar">FUTURE-READY</span>
+      </div>
+      <div class="feature-card reveal" style="background:var(--green);border-color:var(--green);">
+        <div class="feature-num" style="color:rgba(255,255,255,0.1);">06</div>
+        <h3 style="color:var(--white);">수능 만점자 공부법 공유</h3>
+        <p style="color:rgba(255,255,255,0.65);">지코스 블로그와 교육 자료를 통해 수능 만점자의 공부법, 부모와 아이의 학습 점검 기준 등 실질적 정보를 꾸준히 공유합니다.</p>
+        <span class="tag-bar" style="color:var(--gold-light);background:rgba(200,149,42,0.15);">COMMUNITY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU CIRCLES (blog-style navigation) -->
+<section class="menu-section">
+  <div class="menu-inner">
+    <div class="reveal">
+      <span class="section-label">지코스 블로그</span>
+      <h2 class="section-title" style="text-align:center;">지코스를 더 알고 싶다면</h2>
+      <p class="section-desc" style="margin:0 auto 0;text-align:center;">네이버 블로그에서 지코스의 교육 이야기를 만나보세요.</p>
+    </div>
+    <div class="circle-menu">
+      <a href="https://blog.naver.com/gnnote" target="_blank" class="circle-btn cb-1 reveal reveal-delay-1">
+        <span class="c-label">지코스</span>
+        <span class="c-title">소개</span>
+      </a>
+      <a href="https://blog.naver.com/gnnote" target="_blank" class="circle-btn cb-2 reveal reveal-delay-2">
+        <span class="c-label">지코스</span>
+        <span class="c-title">역사</span>
+      </a>
+      <a href="https://blog.naver.com/gnnote" target="_blank" class="circle-btn cb-3 reveal reveal-delay-3">
+        <span class="c-label">교육심리</span>
+        <span class="c-title">클리닉</span>
+      </a>
+      <a href="https://blog.naver.com/gnnote" target="_blank" class="circle-btn cb-4 reveal reveal-delay-4">
+        <span class="c-label">지코스</span>
+        <span class="c-title">제자들</span>
+      </a>
+      <a href="https://blog.naver.com/gnnote" target="_blank" class="circle-btn cb-5 reveal reveal-delay-5">
+        <span class="c-label">공감</span>
+        <span class="c-title">톡톡!</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="reveal">
+        <span class="section-label">상담 및 등록</span>
+        <h2 class="section-title">지금 바로<br>상담하세요</h2>
+        <p class="section-desc">학생 상태에 맞는 맞춤 학습 플랜을 무료로 안내해 드립니다.<br>가장 가까운 지점으로 연락해 주세요.</p>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-box">
+        <h3>📍 대표 문의 (제1·2관 아이플렉스)</h3>
+        <div class="contact-row">
+          <div class="contact-row-icon">📞</div>
+          <div class="contact-row-text">
+            <div class="row-label">대표전화</div>
+            <div class="row-value"><a href="tel:032-207-8209" style="color:inherit;text-decoration:none;">032.207.8209</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📱</div>
+          <div class="contact-row-text">
+            <div class="row-label">휴대폰</div>
+            <div class="row-value"><a href="tel:010-8451-8209" style="color:inherit;text-decoration:none;">010.8451.8209</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <div class="contact-row-text">
+            <div class="row-label">주소</div>
+            <div class="row-value">인천 남동구 논현동 아이플렉스 6층</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">🕐</div>
+          <div class="contact-row-text">
+            <div class="row-label">상담 가능 시간</div>
+            <div class="row-value">평일 16:30 – 22:00</div>
+          </div>
+        </div>
+        <div class="contact-cta-btns">
+          <a href="https://blog.naver.com/gnnote" target="_blank" class="cta-naver">
+            📝 네이버 블로그 바로가기
+          </a>
+          <a href="tel:032-207-8209" class="cta-kakao">
+            📞 전화 상담하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL REGISTRATION INFO (학원법 필수 공시) -->
+<section class="legal-section">
+  <div class="legal-inner">
+    <div class="legal-title">학원 등록 및 수강료 공시 (학원법 제17조)</div>
+    <div class="legal-grid">
+
+      <div class="legal-card">
+        <div class="legal-card-name">제1·2관 지코스수학학원</div>
+        <div class="legal-card-info">
+          <span class="reg-num">등록번호 제2118호</span>
+          <span>📞 수학 032-207-8209</span>
+          <div class="legal-fee-title">수강료 안내</div>
+          <table class="legal-fee-table">
+            <tr><td>초등</td><td>주5시간 25만원<span class="fee-sub">주6시간 28만원</span></td></tr>
+            <tr><td>중등</td><td>주5시간 28만원<span class="fee-sub">주6시간 31만원</span></td></tr>
+            <tr><td>고등</td><td>주5시간 30만원<span class="fee-sub">주6시간 36만원</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="legal-card">
+        <div class="legal-card-name">제4관 지코스수학학원</div>
+        <div class="legal-card-info">
+          <span class="reg-num">등록번호 제3290호</span>
+          <span>📞 수학 032-719-8209</span>
+          <div class="legal-fee-title">수강료 안내</div>
+          <table class="legal-fee-table">
+            <tr><td>초등</td><td>주5시간 25만원<span class="fee-sub">주6시간 28만원</span></td></tr>
+            <tr><td>중등</td><td>주5시간 28만원<span class="fee-sub">주6시간 31만원</span></td></tr>
+            <tr><td>고등</td><td>주5시간 30만원<span class="fee-sub">주6시간 36만원</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="legal-card">
+        <div class="legal-card-name">제5관 지코스수학학원</div>
+        <div class="legal-card-info">
+          <span class="reg-num">등록번호 제3607호</span>
+          <span>📞 수학 032-724-8209</span>
+          <div class="legal-fee-title">수강료 안내</div>
+          <table class="legal-fee-table">
+            <tr><td>초등</td><td>주5시간 25만원<span class="fee-sub">주6시간 28만원</span></td></tr>
+            <tr><td>중등</td><td>주5시간 28만원<span class="fee-sub">주6시간 31만원</span></td></tr>
+            <tr><td>고등</td><td>주5시간 30만원<span class="fee-sub">주6시간 36만원</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="legal-card" style="border-left-color: var(--teal);">
+        <div class="legal-card-name">제6관 지코스영어학원</div>
+        <div class="legal-card-info">
+          <span class="reg-num">등록번호 제3923호</span>
+          <span>📞 영어 070-8833-8209</span>
+          <div class="legal-fee-title">수강료 안내</div>
+          <table class="legal-fee-table">
+            <tr><td>초등</td><td>주5시간 25만원<span class="fee-sub">주6시간 28만원</span></td></tr>
+            <tr><td>중등</td><td>주5시간 28만원<span class="fee-sub">주6시간 31만원</span></td></tr>
+            <tr><td>고등</td><td>주5시간 30만원<span class="fee-sub">주6시간 36만원</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="legal-card">
+        <div class="legal-card-name">제7관 지코스수학학원 <span style="font-size:0.68rem;color:var(--text-light);font-weight:400;">(인천 송도동)</span></div>
+        <div class="legal-card-info">
+          <span class="reg-num">등록번호 제4069호</span>
+          <span>📞 수학 032-821-8209</span>
+          <div class="legal-fee-title">수강료 안내</div>
+          <table class="legal-fee-table">
+            <tr><td>초등</td><td>주5시간 25만원<span class="fee-sub">주6시간 28만원</span></td></tr>
+            <tr><td>중등</td><td>주5시간 28만원<span class="fee-sub">주6시간 31만원</span></td></tr>
+            <tr><td>고등</td><td>주5시간 30만원<span class="fee-sub">주6시간 36만원</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+    <p class="legal-note">※ 수강료는 학원 운영 사정에 따라 변동될 수 있으며, 변경 시 사전 공지합니다. 교재비 등 기타 비용은 별도입니다.<br>※ 본 공시는 학원의 설립·운영 및 과외교습에 관한 법률 제17조에 의거하여 게시합니다.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">지코스수학·영어학원</div>
+      <p>
+        인천 남동구 논현동 · 7관 운영 · SINCE 2012<br>
+        인지와 정서를 반영한 1:1 성장교육<br>
+        © 2025 GCOS Academy. All rights reserved.
+      </p>
+    </div>
+    <div class="footer-links">
+      <a href="#about">학원소개</a>
+      <a href="#branches">지점안내</a>
+      <a href="#features">교육특징</a>
+      <a href="https://blog.naver.com/gnnote" target="_blank">네이버 블로그</a>
+      <a href="tel:032-207-8209">전화문의</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    인천광역시 남동구 논현동 632-2 아이플렉스빌딩 6층 · 사업자등록번호 문의: 032.207.8209
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => observer.observe(r));
+
+// Mobile nav
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').style.display = 'none';
+}
+</script>
+</body>
+</html>
